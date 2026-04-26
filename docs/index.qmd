@@ -1,0 +1,358 @@
+---
+title: "**PRÁTICA ESTATÍSTICA II**"
+subtitle: "**ATIVIDADE AVALIATIVA 5 — ANOVA DE WELCH**"
+author: "Frederick (<fchame@id.uff.br>) <br> Breno (<brenoborges@id.uff.br>)"
+date: today
+date-format: "26/04/2026"
+institute: "Universidade Federal Fluminense"
+format:
+  revealjs:
+    css: custom.css
+    slide-number: true
+    incremental: false
+    transition: slide
+    background-transition: fade
+    width: 1280
+    height: 720
+    margin: 0.07
+    auto-stretch: false
+    title-slide-attributes:
+      data-background-image: "Capa 2.jpg"
+      data-background-size: cover
+---
+
+# **CAPÍTULO 1: CONTEXTO**
+
+## **O QUE A ANOVA CLÁSSICA TESTA**
+
+::: section-label
+Ideia principal
+:::
+
+::: box-blue
+A ANOVA clássica (One-Way ANOVA) verifica se existem diferenças significativas entre as médias de três ou mais grupos independentes.
+
+Hipóteses:
+
+$$
+H_0:\mu_1 = \mu_2 = \cdots = \mu_k
+$$
+
+$$
+H_1:\text{Pelo menos uma média difere}
+$$
+:::
+
+---
+
+## **ESTATÍSTICA DE TESTE**
+
+::: section-label
+F de Fisher
+:::
+
+A estatística utilizada é:
+
+$$
+F = \frac{QM_{Entre}}{QM_{Dentro}}
+$$
+
+onde:
+
+- $QM_{Entre}$ = Quadrado Médio Entre Grupos  
+- $QM_{Dentro}$ = Quadrado Médio Dentro dos Grupos
+
+::: box-purple
+Se o valor de $F$ for grande, há evidências de diferença entre médias.
+:::
+
+---
+
+## **SUPOSIÇÕES PRINCIPAIS**
+
+::: section-label
+Premissas da ANOVA
+:::
+
+::: box-green
+- Independência entre observações  
+- Normalidade dos resíduos  
+- Homogeneidade das variâncias (homocedasticidade)
+:::
+
+A suposição mais importante para esta atividade é:
+
+$$
+\sigma_1^2 = \sigma_2^2 = \cdots = \sigma_k^2
+$$
+
+---
+
+## **ONDE A HOMOGENEIDADE É USADA**
+
+Na ANOVA clássica, o erro residual é calculado assumindo que todos os grupos possuem variâncias semelhantes.
+
+::: box-orange
+Quando essa condição falha, o denominador da estatística $F$ pode ficar distorcido, gerando aumento de erro Tipo I.
+:::
+
+Isso pode levar a conclusões incorretas.
+
+---
+
+## **PROBLEMA DA HETEROGENEIDADE**
+
+Quando temos:
+
+$$
+\sigma_1^2 \neq \sigma_2^2
+$$
+
+a ANOVA tradicional pode:
+
+- rejeitar $H_0$ indevidamente  
+- perder poder estatístico  
+- produzir comparações pós-hoc incorretas
+
+Principalmente quando os tamanhos amostrais também são diferentes.
+
+---
+
+## **TESTE DE TUKEY**
+
+::: section-label
+Comparações múltiplas
+:::
+
+Após ANOVA significativa, utiliza-se o teste de Tukey para identificar quais grupos diferem.
+
+Estatística:
+
+$$
+q =
+\frac{|\bar{x}_i - \bar{x}_j|}
+{\sqrt{\frac{QM_{Dentro}}{n}}}
+$$
+
+::: box-blue
+O teste de Tukey também assume homogeneidade de variâncias.
+:::
+
+# **CAPÍTULO 2: A ANOVA DE WELCH**
+
+## **O QUE MUDA EM RELAÇÃO À ANOVA CLÁSSICA**
+
+::: section-label
+Adaptação principal
+:::
+
+::: box-purple
+A ANOVA de Welch foi criada para situações em que a homogeneidade das variâncias não é satisfeita.
+:::
+
+Ela:
+
+- não exige variâncias iguais  
+- funciona melhor com tamanhos amostrais diferentes  
+- reduz falsas conclusões
+
+---
+
+## **LÓGICA DA ANOVA DE WELCH**
+
+Em vez de usar uma variância combinada única, Welch utiliza pesos baseados na variância de cada grupo.
+
+Peso:
+
+$$
+w_i = \frac{n_i}{s_i^2}
+$$
+
+onde:
+
+- $n_i$ = tamanho da amostra  
+- $s_i^2$ = variância do grupo
+
+Grupos mais precisos recebem maior peso.
+
+---
+
+## **MÉDIA PONDERADA**
+
+A média geral passa a ser:
+
+$$
+\bar{X}_w =
+\frac{\sum w_i\bar{X}_i}
+{\sum w_i}
+$$
+
+::: box-green
+Isso torna o teste mais robusto quando há heterogeneidade.
+:::
+
+---
+
+## **ESTATÍSTICA DE WELCH**
+
+A estatística de teste é uma adaptação do F clássico:
+
+$$
+F_W =
+\frac{
+\sum w_i(\bar{X}_i - \bar{X}_w)^2/(k-1)
+}
+{
+1 + \text{ajuste de correção}
+}
+$$
+
+Além disso, os graus de liberdade são ajustados pela aproximação de Welch-Satterthwaite.
+
+---
+
+## **INTERPRETAÇÃO**
+
+::: box-orange
+Se o valor-p da ANOVA de Welch for menor que $\alpha = 0,05$, concluímos que pelo menos uma média difere entre os grupos.
+:::
+
+A principal diferença está na confiabilidade do teste quando as variâncias são desiguais.
+
+# **CAPÍTULO 3: TESTE DE GAMES-HOWELL**
+
+## **O QUE MUDA EM RELAÇÃO AO TUKEY**
+
+::: section-label
+Post-hoc adequado
+:::
+
+::: box-blue
+Quando usamos ANOVA de Welch, o pós-teste adequado geralmente é o Games-Howell.
+:::
+
+Ele substitui o Tukey porque:
+
+- não assume variâncias iguais  
+- não exige tamanhos amostrais iguais  
+- utiliza erro padrão específico para cada comparação
+
+---
+
+## **ESTATÍSTICA DO GAMES-HOWELL**
+
+A comparação entre dois grupos usa:
+
+$$
+q_{ij} =
+\frac{
+|\bar{X}_i - \bar{X}_j|
+}
+{
+\sqrt{
+\frac{s_i^2}{n_i} +
+\frac{s_j^2}{n_j}
+}
+}
+$$
+
+Cada par possui sua própria variância estimada.
+
+---
+
+## **GRAUS DE LIBERDADE**
+
+São ajustados por:
+
+$$
+\nu \approx
+\frac{
+\left(
+\frac{s_i^2}{n_i} + \frac{s_j^2}{n_j}
+\right)^2
+}
+{
+\frac{
+\left(\frac{s_i^2}{n_i}\right)^2
+}{n_i-1}
++
+\frac{
+\left(\frac{s_j^2}{n_j}\right)^2
+}{n_j-1}
+}
+$$
+
+::: box-purple
+Isso torna o teste mais preciso em cenários reais.
+:::
+
+---
+
+## **INTERPRETAÇÃO PRÁTICA**
+
+Se o valor-p for significativo:
+
+- os grupos comparados possuem médias diferentes
+
+Se não for:
+
+- não há evidência suficiente de diferença
+
+::: box-green
+Welch + Games-Howell formam a combinação ideal quando há heterogeneidade de variâncias.
+:::
+
+# **CAPÍTULO 4: CONCLUSÃO**
+
+## **SÍNTESE DOS ACHADOS**
+
+::: box-orange
+- [x] A ANOVA clássica depende da homogeneidade das variâncias  
+- [x] Quando essa premissa falha, o teste pode produzir erros  
+- [x] A ANOVA de Welch corrige esse problema usando ponderação  
+- [x] O teste de Games-Howell substitui o Tukey no pós-hoc
+:::
+
+---
+
+## **CONCLUSÃO FINAL**
+
+::: box-blue
+A principal ideia não é “trocar de teste”, mas sim escolher o método correto para os dados observados.
+
+Quando há variâncias diferentes entre grupos, Welch oferece maior segurança estatística e resultados mais confiáveis.
+:::
+
+# **CAPÍTULO 5: REFERÊNCIAS**
+
+## **REFERÊNCIAS UTILIZADAS**
+
+- **MONTGOMERY, D. C.** Design and Analysis of Experiments.  
+  <small>
+  • Fundamentação da ANOVA clássica e estatística F  
+  • Importância da homogeneidade das variâncias
+  </small>
+
+- **FIELD, A.** Discovering Statistics Using IBM SPSS Statistics.  
+  <small>
+  • Aplicação prática da ANOVA de Welch  
+  • Interpretação dos resultados e escolha do teste adequado
+  </small>
+
+- **WELCH, B. L.** On the Comparison of Several Mean Values: An Alternative Approach.  
+  <small>
+  • Desenvolvimento teórico da ANOVA de Welch  
+  • Correção para variâncias desiguais entre grupos
+  </small>
+
+- **GAMES, P. A.; HOWELL, J. F.** Pairwise Multiple Comparison Procedures with Unequal N's and/or Variances.  
+  <small>
+  • Criação do teste de Games-Howell  
+  • Comparações múltiplas sem assumir homocedasticidade
+  </small>
+
+- **Bussab, W. O.; Morettin, P. A.** Estatística Básica.  
+  <small>
+  • Revisão de hipóteses estatísticas e valor-p  
+  • Base conceitual para testes de comparação de médias
+  </small>

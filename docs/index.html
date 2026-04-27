@@ -6,8 +6,8 @@
 <script src="index_files/libs/quarto-html/tippy.umd.min.js"></script>
 <link href="index_files/libs/quarto-html/tippy.css" rel="stylesheet">
 <link href="index_files/libs/quarto-html/light-border.css" rel="stylesheet">
-<link href="index_files/libs/quarto-html/quarto-syntax-highlighting-845c23b38eaddc0f92fda52bfe77a8c8.css" rel="stylesheet" id="quarto-text-highlighting-styles"><meta charset="utf-8">
-  <meta name="generator" content="quarto-1.9.36">
+<link href="index_files/libs/quarto-html/quarto-syntax-highlighting-ea1d7ac60288e0f1efdbc993fd8432ae.css" rel="stylesheet" id="quarto-text-highlighting-styles"><meta charset="utf-8">
+  <meta name="generator" content="quarto-1.8.21">
 
   <meta name="author" content="Frederick (fchame@id.uff.br)   Breno (brenoborges@id.uff.br)">
   <title>PRÁTICA ESTATÍSTICA II</title>
@@ -17,9 +17,6 @@
   <link rel="stylesheet" href="index_files/libs/revealjs/dist/reset.css">
   <link rel="stylesheet" href="index_files/libs/revealjs/dist/reveal.css">
   <style>
-    /* Default styles provided by pandoc.
-    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
-    */
     code{white-space: pre-wrap;}
     span.smallcaps{font-variant: small-caps;}
     div.columns{display: flex; gap: min(4vw, 1.5em);}
@@ -32,7 +29,7 @@
       vertical-align: middle;
     }
   </style>
-  <link rel="stylesheet" href="index_files/libs/revealjs/dist/theme/quarto-2740581606dc327e82f18f789b69d8a0.css">
+  <link rel="stylesheet" href="index_files/libs/revealjs/dist/theme/quarto-534cd8e3a96973385dffff3f4709048d.css">
   <link rel="stylesheet" href="custom.css">
   <link href="index_files/libs/revealjs/plugin/quarto-line-highlight/line-highlight.css" rel="stylesheet">
   <link href="index_files/libs/revealjs/plugin/reveal-menu/menu.css" rel="stylesheet">
@@ -158,7 +155,7 @@ Frederick (<a href="mailto:fchame@id.uff.br" class="email">fchame@id.uff.br</a>)
 <p>Ideia principal</p>
 </div>
 <div class="box-blue">
-<p>A ANOVA clássica (One-Way ANOVA) verifica se existem diferenças significativas entre as médias de três ou mais grupos independentes.</p>
+<p>A ANOVA clássica (One-Way ANOVA) verifica se existe diferença estatísticamente significativa entre as médias de três ou mais grupos independentes.</p>
 <p>Hipóteses:</p>
 <p><span class="math display">\[
 H_0:\mu_1 = \mu_2 = \cdots = \mu_k
@@ -168,24 +165,23 @@ H_1:\text{Pelo menos uma média difere}
 \]</span></p>
 </div>
 </section>
-<section id="estatística-de-teste" class="slide level2">
+<section id="estatística-de-teste" class="slide level2 scrollable">
 <h2><strong>ESTATÍSTICA DE TESTE</strong></h2>
-<div class="section-label">
-<p>F de Fisher</p>
-</div>
-<p>A estatística utilizada é:</p>
+<p>A estatística utilizada é uma razão entre dois estimadores da variância homogênea dos grupos:</p>
 <p><span class="math display">\[
 F = \frac{QM_{Entre}}{QM_{Dentro}}
 \]</span></p>
 <p>onde:</p>
 <ul>
-<li><span class="math inline">\(QM_{Entre}\)</span> = Quadrado Médio Entre Grupos<br>
+<li><span class="math inline">\(QM_{Entre}\)</span> mede a variabilidade quadrática média entre as médias locais e a global<br>
 </li>
-<li><span class="math inline">\(QM_{Dentro}\)</span> = Quadrado Médio Dentro dos Grupos</li>
+<li><span class="math inline">\(QM_{Dentro}\)</span> mede a variabilidade quadrática que ocorre, em média, dentro dos grupos É possível mostrar que: <span class="math display">\[E\left[QM_{Entre}\right] = \sigma^2 + \frac{\displaystyle\sum_{i=1}^k n_i(\mu_i - \bar{\mu})^2}{k-1}\]</span> <span class="math display">\[E\left[QM_{Dentro}\right] = \sigma^2\]</span></li>
 </ul>
-<div class="box-purple">
-<p>Se o valor de <span class="math inline">\(F\)</span> for grande, há evidências de diferença entre médias.</p>
-</div>
+<p>de modo que, se valendo <span class="math inline">\(H_0\)</span>, valerá que:</p>
+<p><span class="math display">\[F \approx \frac{\sigma^2}{\sigma^2}=1\]</span></p>
+<ul>
+<li>O segundo termo é o <strong>excesso sistemático</strong> introduzido por médias populacionais distintas. Sob <span class="math inline">\(H_0: \mu_1 = \cdots = \mu_k\)</span>, esse termo se anula, e <span class="math inline">\(QM_{Entre}\)</span> passa a estimar a mesma quantidade que <span class="math inline">\(QM_{Dentro}\)</span>, de modo que <span class="math inline">\(F \approx 1\)</span>. Quando <span class="math inline">\(H_0\)</span> é falsa, o excesso cresce e empurra <span class="math inline">\(F\)</span> para valores grandes.</li>
+</ul>
 </section>
 <section id="suposições-principais" class="slide level2">
 <h2><strong>SUPOSIÇÕES PRINCIPAIS</strong></h2>
@@ -230,21 +226,19 @@ F = \frac{QM_{Entre}}{QM_{Dentro}}
 </ul>
 <p>Principalmente quando os tamanhos amostrais também são diferentes.</p>
 </section>
-<section id="teste-de-tukey" class="slide level2">
+<section id="teste-de-tukey" class="slide level2 scrollable">
 <h2><strong>TESTE DE TUKEY</strong></h2>
 <div class="section-label">
 <p>Comparações múltiplas</p>
 </div>
-<p>Após ANOVA significativa, utiliza-se o teste de Tukey para identificar quais grupos diferem.</p>
+<p>Realizado após o ANOVA em caso de diferença entre as médias. É utilizado para identificar quais grupos possuem diferença estatística entre as médias, em uma comparação dois a dois.</p>
 <p>Estatística:</p>
 <p><span class="math display">\[
-q =
+q_{ij} =
 \frac{|\bar{x}_i - \bar{x}_j|}
 {\sqrt{\frac{QM_{Dentro}}{n}}}
 \]</span></p>
-<div class="box-blue">
-<p>O teste de Tukey também assume homogeneidade de variâncias.</p>
-</div>
+<p>A ideia é verificar se as diferenças entre as médias encontradas são maiores do que um valor de corte dado por: <span class="math display">\[HSD = t \cdot \sqrt{\frac{QM_{Dentro}}{n}}\]</span> Onde <span class="math inline">\(t\)</span> é um valor tabelado que considera o nível de significância, o número de grupos e os graus de liberdade presentes em <span class="math inline">\(QM_{Dentro}\)</span></p>
 </section></section>
 <section>
 <section id="capítulo-2-a-anova-de-welch" class="title-slide slide level1 center">
@@ -354,6 +348,7 @@ q_{ij} =
 }
 \]</span></p>
 <p>Cada par possui sua própria variância estimada.</p>
+<p>Já o valor de corte para as análises é dado por: <span class="math display">\[CD_{ij}=t\cdot\sqrt{\frac{1}{2}(\frac{s^2_i}{n_i}+\frac{s^2_j}{n_j})}\]</span> com <span class="math inline">\(t\)</span> valor tabelado. —</p>
 </section>
 <section id="graus-de-liberdade" class="slide level2">
 <h2><strong>GRAUS DE LIBERDADE</strong></h2>
@@ -708,14 +703,13 @@ q_{ij} =
           e.clearSelection();
         }
         const getTextToCopy = function(trigger) {
-          const outerScaffold = trigger.parentElement.cloneNode(true);
-          const codeEl = outerScaffold.querySelector('code');
-          for (const childEl of codeEl.children) {
-            if (isCodeAnnotation(childEl)) {
-              childEl.remove();
+            const codeEl = trigger.previousElementSibling.cloneNode(true);
+            for (const childEl of codeEl.children) {
+              if (isCodeAnnotation(childEl)) {
+                childEl.remove();
+              }
             }
-          }
-          return codeEl.innerText;
+            return codeEl.innerText;
         }
         const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
           text: getTextToCopy

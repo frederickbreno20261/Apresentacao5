@@ -30,7 +30,7 @@ Ideia principal
 :::
 
 ::: box-blue
-A ANOVA clássica (One-Way ANOVA) verifica se existem diferenças significativas entre as médias de três ou mais grupos independentes.
+A ANOVA clássica (One-Way ANOVA) verifica se existe diferença estatísticamente significativa entre as médias de três ou mais grupos independentes.
 
 Hipóteses:
 
@@ -45,13 +45,9 @@ $$
 
 ---
 
-## **ESTATÍSTICA DE TESTE**
+## **ESTATÍSTICA DE TESTE** {.scrollable}
 
-::: section-label
-F de Fisher
-:::
-
-A estatística utilizada é:
+A estatística utilizada é uma razão entre dois estimadores da variância homogênea dos grupos:
 
 $$
 F = \frac{QM_{Entre}}{QM_{Dentro}}
@@ -59,14 +55,19 @@ $$
 
 onde:
 
-- $QM_{Entre}$ = Quadrado Médio Entre Grupos  
-- $QM_{Dentro}$ = Quadrado Médio Dentro dos Grupos
+- $QM_{Entre}$ mede a variabilidade quadrática média entre as médias locais e a global  
+- $QM_{Dentro}$ mede a variabilidade quadrática que ocorre, em média, dentro dos grupos
+É possível mostrar que:
+$$E\left[QM_{Entre}\right] = \sigma^2 + \frac{\displaystyle\sum_{i=1}^k n_i(\mu_i - \bar{\mu})^2}{k-1}$$
+$$E\left[QM_{Dentro}\right] = \sigma^2$$
 
-::: box-purple
-Se o valor de $F$ for grande, há evidências de diferença entre médias.
-:::
+de modo que, se valendo $H_0$, valerá que:
 
----
+$$F \approx \frac{\sigma^2}{\sigma^2}=1$$
+
+
+
+- O segundo termo é o **excesso sistemático** introduzido por médias populacionais distintas. Sob $H_0: \mu_1 = \cdots = \mu_k$, esse termo se anula, e $QM_{Entre}$ passa a estimar a mesma quantidade que $QM_{Dentro}$, de modo que $F \approx 1$. Quando $H_0$ é falsa, o excesso cresce e empurra $F$ para valores grandes.
 
 ## **SUPOSIÇÕES PRINCIPAIS**
 
@@ -118,25 +119,25 @@ Principalmente quando os tamanhos amostrais também são diferentes.
 
 ---
 
-## **TESTE DE TUKEY**
+## **TESTE DE TUKEY** {.scrollable}
 
 ::: section-label
 Comparações múltiplas
 :::
 
-Após ANOVA significativa, utiliza-se o teste de Tukey para identificar quais grupos diferem.
+Realizado após o ANOVA em caso de diferença entre as médias. É utilizado para identificar quais grupos possuem diferença estatística entre as médias, em uma comparação dois a dois.
 
 Estatística:
 
 $$
-q =
+q_{ij} =
 \frac{|\bar{x}_i - \bar{x}_j|}
 {\sqrt{\frac{QM_{Dentro}}{n}}}
 $$
 
-::: box-blue
-O teste de Tukey também assume homogeneidade de variâncias.
-:::
+A ideia é verificar se as diferenças entre as médias encontradas são maiores do que um valor de corte dado por:
+$$HSD = t \cdot \sqrt{\frac{QM_{Dentro}}{n}}$$
+Onde $t$ é um valor tabelado que considera o nível de significância, o número de grupos e os graus de liberdade presentes em $QM_{Dentro}$
 
 # **CAPÍTULO 2: A ANOVA DE WELCH**
 
@@ -258,6 +259,9 @@ $$
 
 Cada par possui sua própria variância estimada.
 
+Já o valor de corte para as análises é dado por:
+$$CD_{ij}=t\cdot\sqrt{\frac{1}{2}(\frac{s^2_i}{n_i}+\frac{s^2_j}{n_j})}$$
+com $t$ valor tabelado.
 ---
 
 ## **GRAUS DE LIBERDADE**

@@ -66,9 +66,6 @@ de modo que, se valendo $H_0$, valerá que:
 $$F \approx \frac{\sigma^2}{\sigma^2}=1$$
 
 
-
-- O segundo termo é o **excesso sistemático** introduzido por médias populacionais distintas. Sob $H_0: \mu_1 = \cdots = \mu_k$, esse termo se anula, e $QM_{Entre}$ passa a estimar a mesma quantidade que $QM_{Dentro}$, de modo que $F \approx 1$. Quando $H_0$ é falsa, o excesso cresce e empurra $F$ para valores grandes.
-
 ## **SUPOSIÇÕES PRINCIPAIS**
 
 ::: section-label
